@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "pyright-dtf: check",
+      "type": "process",
+      "command": "uv",
+      "args": ["run", "pyright-dtf"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": {
+        "owner": "pyright-dtf",
+        "source": "pyright-dtf",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^\\s*(.+?\\.pyi?):(\\d+):(\\d+) - (error|warning): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      }
+    }
+  ]
+}
